@@ -91,6 +91,7 @@ nav ul a:hover{color:var(--green)}
 .job .when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .job h3{font:600 18px/1.3 var(--body);margin-bottom:4px}
 .job p{margin:0;color:var(--muted);font-size:15px;max-width:58ch}
+.job p.co{font-size:16px;line-height:1.35;font-style:italic;color:var(--ink);margin:-2px 0 3px}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .skills span{font-size:14px;border:1px solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--ink);border-radius:999px;padding:5px 12px}
 
@@ -172,7 +173,8 @@ h3{font-weight:400!important}
 .tools{margin-top:28px;display:grid;gap:6px}
 .tools p{margin:0;color:var(--muted);font-size:15px}
 .sel{user-select:all;font-weight:500;font-size:18px}
-.sec-head{margin-top:16px}
+.sec-head{margin-top:0;padding-bottom:6px}
+.work{padding-top:16px}
 
 /* Carousels */
 .frame{aspect-ratio:16/9}
@@ -262,6 +264,9 @@ html,body{overflow-x:clip}
 .more-item p{font-size:15px}
 @media (max-width:1024px){.more-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.more{padding-top:44px;margin-bottom:24px}.more-list{grid-template-columns:1fr;gap:0}.more-item{padding-block:24px;border-top:1px solid var(--rule)}.more-item:first-child{border-top:0;padding-top:0}}
+.orb-clip{position:absolute;left:50%;transform:translateX(-50%);width:100vw;top:-320px;bottom:-420px;overflow:hidden;pointer-events:none;z-index:0}
+.orb-clip .orb{right:-10vw;top:230px;border-radius:0;filter:none}
+@media (max-width:480px){.orb-clip .orb{right:-30vw;top:260px}}
 </style>
 </head>
 <body style="margin:0">
@@ -275,11 +280,11 @@ html,body{overflow-x:clip}
     </nav>
 
     <header class="hero" id="top">
-      <div class="orb" aria-hidden="true"></div>
+      <div class="orb-clip" aria-hidden="true"><div class="orb"></div></div>
       <div class="hero-grid">
         <h1>Producer</h1>
         <aside>
-          <p>Producer and project manager who runs video and marketing projects from the first budget to final delivery: scoping, budgets, hiring, vendors, schedules and post. I've worked across startup launch videos, branded spots and documentary work, and I set up clear team workflows in tools like Asana. Based in San Diego.</p>
+          <p>Producer and project manager who runs video and marketing projects from the first budget to final delivery: scoping, budgets, hiring, vendors, schedules, and post. I've worked across startup launch videos, branded spots and documentary work, and I set up clear team workflows in tools like Asana. Based in San Diego.</p>
           <ul class="roles">
             <li>Project funds managed <span>$200K+</span></li>
             <li>Largest crew hired <span>30+</span></li>
@@ -392,7 +397,7 @@ html,body{overflow-x:clip}
   <div class="wrap res-grid">
     <div class="bio">
       <h2>About</h2>
-      <p>I'm a producer based in San Diego. Most of my work is launch videos for startups like Caddy, Mira and Hyperspell, from office comedy to a launch that passed 1.8 million views on X. I've also produced spec spots, including a fashion film shot on 16mm, and documentary interviews for a non-profit, and I've coordinated shoots for brands like Travel South Dakota and New Balance.</p>
+      <p>I'm a producer based in San Diego. Most of my work is launch videos for startups like Caddy, Mira, and Hyperspell, from office comedy to a launch that passed 1.8 million views on X. I've also produced spec spots, including a fashion film shot on 16mm, as well as documentary interviews for a non-profit. I've coordinated shoots for brands like Travel South Dakota and New Balance.</p>
       <p class="sm">I like owning the whole thing: the budget, the hires, the schedule, and the final cut.</p>
       <div class="skills">
         <span>Budgeting</span><span>Scheduling and planning</span><span>Project timelines</span><span>Workflow optimization</span><span>Cross-functional collaboration</span><span>Agile workflows</span>
@@ -402,9 +407,9 @@ html,body{overflow-x:clip}
     <div>
       <h2>Experience</h2>
       <div class="jobs">
-        <div class="job"><div class="when">Aug 2026 – Now</div><div><h3>Associate Project Manager</h3><p>Upper Deck. Project management for marketing and sports memorabilia. Built new systems to move the team onto Asana for full-time project management.</p></div></div>
-        <div class="job"><div class="when">May 2025 – Jun 2026</div><div><h3>Co-owner / Producer</h3><p>Celeste Productions LLC. Managed development and execution of $200K in project funds across multiple video productions, including launch videos for three Y Combinator companies.</p></div></div>
-        <div class="job"><div class="when">Feb 2024 – Now</div><div><h3>Freelance Production Coordinator</h3><p>Shoot logistics, call sheets, travel, budgets, and vendor quotes for clients including Travel South Dakota and New Balance Lacrosse.</p></div></div>
+        <div class="job"><div class="when">Aug 2026 – Now</div><div><h3>Associate Project Manager</h3><p class="co">Upper Deck</p><p>Project management for marketing and sports memorabilia. Built new systems to move the team onto Asana for full-time project management.</p></div></div>
+        <div class="job"><div class="when">May 2025 – Jun 2026</div><div><h3>Co-owner / Producer</h3><p class="co">Celeste Productions LLC</p><p>Managed development and execution of $200K in project funds across multiple video productions, including launch videos for three Y Combinator companies.</p></div></div>
+        <div class="job"><div class="when">Feb 2024 – Jun 2026</div><div><h3>Freelance Production Coordinator</h3><p>Shoot logistics, call sheets, travel, budgets, and vendor quotes for clients including Travel South Dakota and New Balance Lacrosse.</p></div></div>
         <div class="job"><div class="when">Education</div><div><h3>University of California, San Diego</h3></div></div>
       </div>
     </div>
@@ -502,7 +507,9 @@ document.querySelectorAll('.carousel').forEach(function(c){
       var img=v.querySelector('img');
       if(!img){img=document.createElement('img');img.alt='';img.decoding='async';v.insertBefore(img,v.firstChild)}
       if(!img.hasAttribute('data-keep')){
-      img.onerror=function(){if(img.src.indexOf('maxresdefault')>-1)img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+      var local=img.getAttribute('src');
+      img.onerror=function(){if(img.src.indexOf('maxresdefault')>-1)img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';else if(local&&img.getAttribute('src')!==local)img.src=local;else img.style.visibility='hidden'};
+      img.onload=function(){if(img.naturalWidth<=120&&img.src.indexOf('ytimg')>-1)img.onerror()};
       img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';}
       v.addEventListener('click',function(e){
         if(v.classList.contains('on')){e.preventDefault();return}
