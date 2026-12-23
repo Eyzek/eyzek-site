@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-site="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -226,6 +226,32 @@ html,body{overflow-x:clip}
 .hero{overflow:visible}
 .orb{width:min(900px,120vw);max-width:none;right:-22%;top:-18%;z-index:0;filter:blur(30px);background:radial-gradient(closest-side,color-mix(in srgb,var(--green) 14%,transparent) 0%,color-mix(in srgb,var(--green) 6%,transparent) 45%,transparent 100%)}
 .hero-grid{z-index:1}
+
+/* Video: poster with play button; on eyzek.com it plays in place, in previews it opens YouTube */
+.track>.vid{flex:0 0 100%;scroll-snap-align:start}
+.vid{position:relative;display:block;width:100%;height:100%;color:#F4FAF6;text-decoration:none;background:#0C0B0A;overflow:hidden}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.vid::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.05),rgba(0,0,0,.35))}
+.vid:hover img{transform:scale(1.02);filter:brightness(1.08)}
+.play{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:12px}
+.pbtn{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;padding-left:3px;border:1px solid rgba(244,250,246,.7);background:rgba(12,11,10,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s,border-color .25s,transform .25s}
+.vid:hover .pbtn,.vid:focus-visible .pbtn{background:var(--green);border-color:var(--green);color:#121110;transform:scale(1.05)}
+.plabel{font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.vid:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.carousel.playing .shade,.carousel.playing .cap,.carousel.playing .count{opacity:0;pointer-events:none}
+.carousel.single .count,.carousel.single .nav{display:none}
+.carousel.single::before{display:block}
+.carousel.single .vid{background:transparent}
+/* Reel */
+.reel{padding-block:8px 64px}
+.reel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.reel-frame{aspect-ratio:16/9;background:#0C0B0A}
+.reel-frame::before,.reel-frame::after{display:none}
+.reel-frame .pbtn{width:88px;height:88px}
+.reel-frame .pbtn svg{width:26px;height:26px}
+@media (max-width:820px){.reel{padding-block:0 44px}.pbtn{width:60px;height:60px}.reel-frame .pbtn{width:68px;height:68px}}
+.hero{padding-bottom:56px}
 </style>
 </head>
 <body style="margin:0">
@@ -235,7 +261,7 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <nav>
       <a class="mark" href="#top">Isaac Smith<i>.</i></a>
-      <ul><li><a href="#work">Work</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="#reel">Reel</a></li><li><a href="#work">Work</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
 
     <header class="hero" id="top">
@@ -249,10 +275,15 @@ html,body{overflow-x:clip}
             <li>Largest crew hired <span>30+</span></li>
             <li>Top launch video <span>1.8M views on X</span></li>
           </ul>
-          <div class="cta"><a class="link" href="#work">See the work</a><a class="link" href="#resume">Resume</a></div>
+          <div class="cta"><a class="link" href="#reel">Watch the reel</a><a class="link" href="#work">See the work</a><a class="link" href="#resume">Resume</a></div>
         </aside>
       </div>
     </header>
+
+    <section class="reel" id="reel" aria-label="Portfolio reel">
+      <div class="reel-head"><span class="eyebrow">Reel</span><span class="eyebrow reel-note">Selected work, 2024–2025</span></div>
+      <div class="frame reel-frame"><a class="vid" href="https://www.youtube.com/watch?v=mnS7To9BUEw" target="_blank" rel="noopener" data-yt="mnS7To9BUEw" data-title="Portfolio reel"><img src="mira-5.jpg" alt="" decoding="async"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play reel</span></span></a></div>
+    </section>
 
     <div class="credits-strip">
       <span class="eyebrow">Credits</span>
@@ -263,24 +294,24 @@ html,body{overflow-x:clip}
       <div class="sec-head"><h2>Selected work</h2><span class="eyebrow">Producer and coordinator credits</span></div>
 
       <article class="piece">
-        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Caddy stills"><div class="track" tabindex="0"><img src="caddy-1.jpg" alt="Caddy, still 1 of 5" decoding="async"><img src="caddy-2.jpg" alt="Caddy, still 2 of 5" loading="lazy" decoding="async"><img src="caddy-3.jpg" alt="Caddy, still 3 of 5" loading="lazy" decoding="async"><img src="caddy-4.jpg" alt="Caddy, still 4 of 5" loading="lazy" decoding="async"><img src="caddy-5.jpg" alt="Caddy, still 5 of 5" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 05</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
+        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Caddy films and stills"><div class="track" tabindex="0"><a class="vid" href="https://www.youtube.com/watch?v=1jvFKZwLZ48" target="_blank" rel="noopener" data-yt="1jvFKZwLZ48" data-title="Caddy launch video"><img src="caddy-3.jpg" alt="" loading="lazy" decoding="async"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play film</span></span></a><img src="caddy-1.jpg" alt="Caddy, still 1 of 5" decoding="async"><img src="caddy-2.jpg" alt="Caddy, still 2 of 5" loading="lazy" decoding="async"><img src="caddy-3.jpg" alt="Caddy, still 3 of 5" loading="lazy" decoding="async"><img src="caddy-4.jpg" alt="Caddy, still 4 of 5" loading="lazy" decoding="async"><img src="caddy-5.jpg" alt="Caddy, still 5 of 5" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 06</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
         <div class="info">
           <span class="eyebrow">2025</span>
           <h3>Caddy</h3>
           <p>Built the initial budget and hired a line producer to run day-to-day production. Oversaw post and created all visual effects, working directly with the founders to land their vision.</p>
           <dl class="credits"><dt>Role</dt><dd>Producer, VFX</dd><dt>Scope</dt><dd>Budget, post-production, visual effects</dd></dl>
-          <div class="watch"><a class="link" href="https://www.celesteproductionshq.com/caddy">Watch</a></div>
+          <div class="watch"><a class="link" href="https://www.youtube.com/watch?v=1jvFKZwLZ48" target="_blank" rel="noopener">Watch on YouTube</a></div>
         </div>
       </article>
 
       <article class="piece">
-        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Mira stills"><div class="track" tabindex="0"><img src="mira-1.jpg" alt="Mira, still 1 of 8" decoding="async"><img src="mira-2.jpg" alt="Mira, still 2 of 8" loading="lazy" decoding="async"><img src="mira-3.jpg" alt="Mira, still 3 of 8" loading="lazy" decoding="async"><img src="mira-4.jpg" alt="Mira, still 4 of 8" loading="lazy" decoding="async"><img src="mira-5.jpg" alt="Mira, still 5 of 8" loading="lazy" decoding="async"><img src="mira-6.jpg" alt="Mira, still 6 of 8" loading="lazy" decoding="async"><img src="mira-7.jpg" alt="Mira, still 7 of 8" loading="lazy" decoding="async"><img src="mira-8.jpg" alt="Mira, still 8 of 8" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 08</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
+        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Mira films and stills"><div class="track" tabindex="0"><a class="vid" href="https://www.youtube.com/watch?v=G7DmU1sJuLE" target="_blank" rel="noopener" data-yt="G7DmU1sJuLE" data-title="Mira launch video"><img src="mira-4.jpg" alt="" loading="lazy" decoding="async"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play launch video</span></span></a><a class="vid" href="https://www.youtube.com/watch?v=Bqp99sp4H0c" target="_blank" rel="noopener" data-yt="Bqp99sp4H0c" data-title="Mira teaser"><img src="mira-1.jpg" alt="" loading="lazy" decoding="async"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play teaser</span></span></a><img src="mira-1.jpg" alt="Mira, still 1 of 8" decoding="async"><img src="mira-2.jpg" alt="Mira, still 2 of 8" loading="lazy" decoding="async"><img src="mira-3.jpg" alt="Mira, still 3 of 8" loading="lazy" decoding="async"><img src="mira-4.jpg" alt="Mira, still 4 of 8" loading="lazy" decoding="async"><img src="mira-5.jpg" alt="Mira, still 5 of 8" loading="lazy" decoding="async"><img src="mira-6.jpg" alt="Mira, still 6 of 8" loading="lazy" decoding="async"><img src="mira-7.jpg" alt="Mira, still 7 of 8" loading="lazy" decoding="async"><img src="mira-8.jpg" alt="Mira, still 8 of 8" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 08</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
         <div class="info">
           <span class="eyebrow">2025</span>
           <h3>Mira</h3>
           <p>Ran the full production of two launch videos: budget, hiring 30+ people, script development, on-set management, and post. The launch video passed 1.8 million views on X.</p>
           <dl class="credits"><dt>Role</dt><dd>Producer</dd><dt>Scope</dt><dd>Pre-production through post</dd></dl>
-          <div class="watch"><a class="link" href="https://www.celesteproductionshq.com/halo">Watch</a><a class="link" href="https://x.com/AnhPhuNguyen1/status/1958199821048705312/video/1">Launch on X</a></div>
+          <div class="watch"><a class="link" href="https://www.youtube.com/watch?v=G7DmU1sJuLE" target="_blank" rel="noopener">Launch video</a><a class="link" href="https://www.youtube.com/watch?v=Bqp99sp4H0c" target="_blank" rel="noopener">Teaser</a><a class="link" href="https://x.com/AnhPhuNguyen1/status/1958199821048705312/video/1">Launch on X</a></div>
         </div>
       </article>
 
@@ -295,12 +326,24 @@ html,body{overflow-x:clip}
       </article>
 
       <article class="piece">
-        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Hyperspell stills"><div class="track" tabindex="0"><img src="hyperspell-1.jpg" alt="Hyperspell, still 1 of 6" decoding="async"><img src="hyperspell-2.jpg" alt="Hyperspell, still 2 of 6" loading="lazy" decoding="async"><img src="hyperspell-3.jpg" alt="Hyperspell, still 3 of 6" loading="lazy" decoding="async"><img src="hyperspell-4.jpg" alt="Hyperspell, still 4 of 6" loading="lazy" decoding="async"><img src="hyperspell-5.jpg" alt="Hyperspell, still 5 of 6" loading="lazy" decoding="async"><img src="hyperspell-6.jpg" alt="Hyperspell, still 6 of 6" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 06</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
+        <div class="frame carousel single g2" role="region" aria-label="Fashion spec film"><div class="track" tabindex="0"><a class="vid" href="https://www.youtube.com/watch?v=FvO53VbZIjo" target="_blank" rel="noopener" data-yt="FvO53VbZIjo" data-title="Fashion spec"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play film</span></span></a></div><span class="shade" aria-hidden="true"></span><span class="cap">Fashion spec</span><span class="count" aria-live="polite">01 / 01</span><button class="nav prev" type="button" aria-label="Previous">&#8592;</button><button class="nav next" type="button" aria-label="Next">&#8594;</button></div>
+        <div class="info">
+          <span class="eyebrow">Spec</span>
+          <h3>Fashion Spec</h3>
+          <p>Fashion spec film.</p>
+          <dl class="credits"><dt>Role</dt><dd>Producer</dd><dt>Format</dt><dd>Fashion spec</dd></dl>
+          <div class="watch"><a class="link" href="https://www.youtube.com/watch?v=FvO53VbZIjo" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+      </article>
+
+      <article class="piece">
+        <div class="frame carousel" role="region" aria-roledescription="carousel" aria-label="Hyperspell films and stills"><div class="track" tabindex="0"><a class="vid" href="https://www.youtube.com/watch?v=RY0BGxUA55g" target="_blank" rel="noopener" data-yt="RY0BGxUA55g" data-title="Hyperspell launch video"><img src="hyperspell-3.jpg" alt="" loading="lazy" decoding="async"><span class="play"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="plabel">Play film</span></span></a><img src="hyperspell-1.jpg" alt="Hyperspell, still 1 of 6" decoding="async"><img src="hyperspell-2.jpg" alt="Hyperspell, still 2 of 6" loading="lazy" decoding="async"><img src="hyperspell-3.jpg" alt="Hyperspell, still 3 of 6" loading="lazy" decoding="async"><img src="hyperspell-4.jpg" alt="Hyperspell, still 4 of 6" loading="lazy" decoding="async"><img src="hyperspell-5.jpg" alt="Hyperspell, still 5 of 6" loading="lazy" decoding="async"><img src="hyperspell-6.jpg" alt="Hyperspell, still 6 of 6" loading="lazy" decoding="async"></div><span class="shade" aria-hidden="true"></span><span class="cap">Launch video</span><span class="count" aria-live="polite">01 / 06</span><button class="nav prev" type="button" aria-label="Previous still">&#8592;</button><button class="nav next" type="button" aria-label="Next still">&#8594;</button></div>
         <div class="info">
           <span class="eyebrow">2025</span>
           <h3>Hyperspell</h3>
           <p>Comedy launch video set in an office, with practical makeup effects and on-screen graphics.</p>
           <dl class="credits"><dt>Role</dt><dd>Producer</dd><dt>Format</dt><dd>Launch video</dd></dl>
+          <div class="watch"><a class="link" href="https://www.youtube.com/watch?v=RY0BGxUA55g" target="_blank" rel="noopener">Watch on YouTube</a></div>
         </div>
       </article>
 
@@ -431,6 +474,32 @@ document.querySelectorAll('.carousel').forEach(function(c){
   build();
   if(window.ResizeObserver)new ResizeObserver(later).observe(box);else window.addEventListener('resize',later);
 })();
+
+/* Video posters: play in place on the live site, open YouTube elsewhere */
+(function(){
+  var SITE=document.documentElement.getAttribute('data-site')==='1';
+  var vids=[].slice.call(document.querySelectorAll('.vid'));
+  vids.forEach(function(v){
+    var id=v.getAttribute('data-yt');
+    if(SITE){
+      var img=v.querySelector('img');
+      if(!img){img=document.createElement('img');img.alt='';img.decoding='async';v.insertBefore(img,v.firstChild)}
+      img.onerror=function(){if(img.src.indexOf('maxresdefault')>-1)img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+      img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+      v.addEventListener('click',function(e){
+        e.preventDefault();stopAll(v);
+        v.dataset.poster=v.innerHTML;
+        v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="'+(v.getAttribute('data-title')||'Video')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        v.classList.add('on');var c=v.closest('.carousel');if(c)c.classList.add('playing');
+      });
+    }
+  });
+  function stopAll(except){vids.forEach(function(v){if(v!==except&&v.classList.contains('on')){v.innerHTML=v.dataset.poster;v.classList.remove('on');var c=v.closest('.carousel');if(c)c.classList.remove('playing')}})}
+  window.__stopVideos=stopAll;
+})();
+document.querySelectorAll('.carousel .track').forEach(function(t){
+  var last=0;t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==last){last=i;window.__stopVideos&&window.__stopVideos()}},{passive:true});
+});
 </script>
 
 </body>
